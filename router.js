@@ -22,6 +22,7 @@ class Router {
 
     // GETTERS
 
+
     // SETTERS
 
 
@@ -48,13 +49,13 @@ class Router {
     navigateTo(url) {
         if (url !== window.location.pathname) {
             window.history.pushState(null, "", url);
-            this.render();
+            this.render()
         }
     }
 }
 
 
-
+new Router();
 
 
 

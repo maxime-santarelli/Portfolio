@@ -1,35 +1,57 @@
-const bold = "500";
-const notBold = document.querySelector("nav a").style.fontWeight;
+class Navigation {
+
+    static #bold = "500";
+    static #notBold = document.querySelector("nav a").style.fontWeight;
+
+    static #sections = document.querySelectorAll("section");
+    static #hero = document.getElementById("home");
+
+    static #options = {
+        root: null, // for the viewport
+        rootMargin: "-30% 0% 30% 0%",
+        threshold: 0,
+    }
+
+    #currentNavLinks;
 
 
-// === Section follow ===
-const sections = document.querySelectorAll("section");
-const hero = document.getElementById("home");
+    // BUILDER
+    Navigation() {
+        this.#currentNavLinks = null;
+    }
 
-const options = {
-    root: null, // for the viewport
-    rootMargin: "-30% 0% 30% 0%",
-    threshold: 0,
+
+    // GETTERS
+
+
+    // SETTERS
+
+
+    // METHODS
+    newSectionState(sectionId) {
+        if (this.#currentNavLinks != null) this.#currentNavLinks.forEach(
+                                            (link) => link.style.fontWeight = this.#notBold
+                                        );
+
+        this.#currentNavLinks = document.querySelectorAll(`.navigation a[href="#${sectionId}"]`);
+
+        if (this.#currentNavLinks != null) this.#currentNavLinks.forEach(
+                                            (link) => link.style.fontWeight = this.#bold
+                                        );
+    }
+
+    removeSectionState() {
+        if (this.#currentNavLinks != null) {
+            this.#currentNavLinks.forEach(
+                (link) => link.style.fontWeight = this.#notBold
+            );
+            this.#currentNavLinks = null;
+        }
+    }
+
 }
 
-let currentNavLinks = null;
-
-function newSectionState(sectionId) {
-    if (currentNavLinks != null) {
-        currentNavLinks.forEach((link) => link.style.fontWeight = notBold);
-    }
-    currentNavLinks = document.querySelectorAll(`.navigation a[href="#${sectionId}"]`);
-    if (currentNavLinks != null) {
-        currentNavLinks.forEach((link) => link.style.fontWeight = bold);
-    }
-}
-
-function removeSectionState() {
-    if (currentNavLinks != null) {
-        currentNavLinks.forEach((link) => link.style.fontWeight = notBold);
-        currentNavLinks = null;
-    }
-}
+/*
 
 const observerCallBack = (entries) => {
     entries.forEach((entry) => {
@@ -105,3 +127,6 @@ function initScroll() {
         { signal: scrollController.signal }
     );
 }
+
+
+ */
