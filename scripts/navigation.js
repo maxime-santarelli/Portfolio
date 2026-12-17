@@ -1,5 +1,5 @@
 const bold = "500";
-const notBold = document.querySelector("#app nav a").style.fontWeight;
+const notBold = document.querySelector("nav a").style.fontWeight;
 
 
 // === Section follow ===

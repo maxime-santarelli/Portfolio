@@ -24,6 +24,7 @@ async function render() {
         }
         app.innerHTML = html;
         document.title = route.title;
+        if (typeof initPage === "function") initPage();
     } catch(err) {
         app.innerHTML = "<p>impossible de charger la page</p>";
     }

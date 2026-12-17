@@ -1,22 +1,37 @@
+let scrollController = null;
 
+function initScroll() {
+    if (scrollController) {
+        scrollController.abort();
+    }
+    scrollController = new AbortController();
 
-function scroll() {
-    let header = document.querySelector("header");
-    let mainElement = document.querySelector("main");
+    const header = document.querySelector("header");
+    const mainElement = document.querySelector("main");
 
-    mainElement.addEventListener('scroll', () => {
-        if (mainElement.scrollTop > 75) {
-            header.classList.add('scrolled');
-        } else {
-            header.classList.remove('scrolled');
-            if (currentNavLinks != null) currentNavLinks.forEach((link) => link.style.fontWeight = "300");
-        }
-    });
+    if (!header || !mainElement) return;
+
+    mainElement.addEventListener(
+        "scroll",
+        () => {
+            if (mainElement.scrollTop > 75) {
+                header.classList.add("scrolled");
+            } else {
+                header.classList.remove("scrolled");
+                if (typeof currentNavLinks !== "undefined" && currentNavLinks != null) {
+                    currentNavLinks.forEach((link) => {
+                        link.style.fontWeight = "300";
+                    });
+                }
+            }
+        },
+        { signal: scrollController.signal }
+    );
 }
 
-
-
-
-
-// MAIN
-scroll();
+function initPage() {
+    if (typeof initNavigation === "function") initNavigation();
+    if (typeof initExperiences === "function") initExperiences();
+    if (typeof initProjects === "function") initProjects();
+    initScroll();
+}
