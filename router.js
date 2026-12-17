@@ -12,7 +12,7 @@ class Router {
 
 
     // BUILDER
-    Router() {
+    constructor() {
         this.#cache = new Map();
         window.addEventListener("popstate", this.render);
         document.addEventListener("DOMContentLoaded", this.render);
