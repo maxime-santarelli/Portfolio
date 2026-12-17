@@ -12,8 +12,29 @@ const error404route = {
 const app = document.getElementById("app");
 const cache = new Map();
 
+function getBasePath() {
+    const scriptSrc = document.currentScript?.getAttribute("src") || "";
+    if (scriptSrc.startsWith("/") && scriptSrc !== "/router.js") {
+        return scriptSrc.replace(/\/router\.js$/, "");
+    }
+    const parts = window.location.pathname.split("/").filter(Boolean);
+    return window.location.hostname.endsWith("github.io") && parts.length > 0
+        ? `/${parts[0]}`
+        : "";
+}
+
+const basePath = getBasePath();
+
+function getRoutePath() {
+    let pathname = window.location.pathname;
+    if (basePath && pathname.startsWith(basePath)) {
+        pathname = pathname.slice(basePath.length) || "/";
+    }
+    return pathname;
+}
+
 async function render() {
-    const path = window.location.pathname;
+    const path = getRoutePath();
     const route = routes[path] || error404route;
 
     try {
@@ -24,6 +45,7 @@ async function render() {
             html = await response.text();
             cache.set(route.file, html);
         }
+
         app.innerHTML = html;
         document.title = route.title;
     } catch (err) {
@@ -32,20 +54,26 @@ async function render() {
     }
 }
 
-function navigateTo(url) {
-    if (url !== window.location.pathname) {
-        window.history.pushState(null, "", url);
+function navigateTo(to) {
+    const cleanRoute = to.startsWith("/") ? to : `/${to}`;
+    const fullUrl = `${basePath}${cleanRoute}`;
+
+    if (fullUrl !== window.location.pathname) {
+        window.history.pushState(null, "", fullUrl);
         render();
     }
 }
 
 document.addEventListener("click", (event) => {
-    const link = event.target.closest("[data-link]");
+    const link = event.target.closest("a[data-link]");
     if (!link) return;
 
+    const href = link.getAttribute("href");
+    if (!href || href.startsWith("#") || href.startsWith("http")) return;
+
     event.preventDefault();
-    navigateTo(link.getAttribute("href"));
+    navigateTo(href);
 });
 
 window.addEventListener("popstate", render);
-document.addEventListener("DOMContentLoaded", render);
+window.addEventListener("DOMContentLoaded", render);
