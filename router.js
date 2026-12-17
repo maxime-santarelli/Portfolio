@@ -64,16 +64,5 @@ function navigateTo(to) {
     }
 }
 
-document.addEventListener("click", (event) => {
-    const link = event.target.closest("a[data-link]");
-    if (!link) return;
-
-    const href = link.getAttribute("href");
-    if (!href || href.startsWith("#") || href.startsWith("http")) return;
-
-    event.preventDefault();
-    navigateTo(href);
-});
-
 window.addEventListener("popstate", render);
 window.addEventListener("DOMContentLoaded", render);
