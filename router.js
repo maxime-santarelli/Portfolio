@@ -12,29 +12,14 @@ const error404route = {
 const app = document.getElementById("app");
 const cache = new Map();
 
-function getBasePath() {
-    const scriptSrc = document.currentScript?.getAttribute("src") || "";
-    if (scriptSrc.startsWith("/") && scriptSrc !== "/router.js") {
-        return scriptSrc.replace(/\/router\.js$/, "");
-    }
-    const parts = window.location.pathname.split("/").filter(Boolean);
-    return window.location.hostname.endsWith("github.io") && parts.length > 0
-        ? `/${parts[0]}`
-        : "";
-}
-
-const basePath = getBasePath();
-
-function getRoutePath() {
-    let pathname = window.location.pathname;
-    if (basePath && pathname.startsWith(basePath)) {
-        pathname = pathname.slice(basePath.length) || "/";
-    }
-    return pathname;
+function getHashPath() {
+    // "#/home" -> "/home", "" ou "#" -> "/"
+    const raw = window.location.hash.replace(/^#/, "");
+    return raw || "/";
 }
 
 async function render() {
-    const path = getRoutePath();
+    const path = getHashPath();
     const route = routes[path] || error404route;
 
     try {
@@ -54,15 +39,6 @@ async function render() {
     }
 }
 
-function navigateTo(to) {
-    const cleanRoute = to.startsWith("/") ? to : `/${to}`;
-    const fullUrl = `${basePath}${cleanRoute}`;
 
-    if (fullUrl !== window.location.pathname) {
-        window.history.pushState(null, "", fullUrl);
-        render();
-    }
-}
-
-window.addEventListener("popstate", render);
+window.addEventListener("hashchange", render);
 window.addEventListener("DOMContentLoaded", render);
