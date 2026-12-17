@@ -1,10 +1,10 @@
 const routes = {
-    "/" : {file: "./pages/home.html", title: "Maxime Santarelli"},
-    "/home" : {file: "./pages/home.html", title: "Maxime Santarelli"},
-    "/project" : {file: "./pages/projects.html", title: "Projects"},
+    "/" : {file: "/pages/home.html", title: "Maxime Santarelli"},
+    "/home" : {file: "/pages/home.html", title: "Maxime Santarelli"},
+    "/project" : {file: "/pages/projects.html", title: "Projects"},
 };
 
-const error404route = { file: "./pages/404.html", title: "Error 404 | Page not found"};
+const error404route = { file: "/404.html", title: "Error 404 | Page not found"};
 
 const app = document.getElementById("app");
 const cache = new Map();
