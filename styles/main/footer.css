@@ -1,0 +1,31 @@
+footer {
+    margin-top: 10%;
+
+}
+
+footer ul {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+@media screen and (max-width: 880px) {
+    footer ul {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+footer li {
+    font-size: 1.5em;
+    font-weight: 200;
+}
+
+footer li a {
+    transition: 0.3s ease;
+}
+
+footer li a:hover {
+    box-shadow: 0 0.05rem 0 0 var(--text-color);
+}

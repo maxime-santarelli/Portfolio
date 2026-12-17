@@ -1,0 +1,46 @@
+::selection {
+    background-color: var(--separator);
+}
+
+
+body {
+    background-color: var(--bg-color);
+}
+
+main {
+    scroll-behavior: smooth;
+}
+
+p, a, li {
+    margin: 0;
+    padding: 0;
+    width: fit-content;
+    color: var(--text-color);
+    font-family: var(--primary-font), sans-serif;
+    line-height: 1;
+    letter-spacing: 1px;
+}
+
+h1, h2, h3 {
+    margin: 0;
+    padding: 0;
+    width: fit-content;
+    color: var(--text-color);
+    font-family: var(--secondary-font), sans-serif;
+    line-height: 1;
+    font-size: 4rem;
+}
+
+h3 {
+    box-shadow: 0 0.2rem 0 0 var(--separator);
+}
+
+.link {
+    display: inline-block;
+    border-bottom: 0.05em solid var(--separator);
+    transition: 0.2s transform;
+}
+
+.link:hover {
+    transform: translateY(3px);
+}

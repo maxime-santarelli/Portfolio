@@ -1,0 +1,117 @@
+header {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--bg-color);
+    transform: translateY(4vh);
+    transition: transform 0.8s ease;
+}
+
+header.scrolled {
+    transform: translateY(0);
+}
+
+.burger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    padding: 8px;
+}
+
+.burger div {
+    width: 32px;
+    height: 3px;
+    background-color: var(--text-color);
+    border-radius: 2px;
+    transform-origin: center;
+    transition: transform 0.3s ease, opacity 0.25s ease;
+}
+
+.burger.active div:nth-child(1) {
+    transform: translateY(12px) rotate(45deg);
+}
+
+.burger.active div:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+}
+
+.burger.active div:nth-child(3) {
+    transform: translateY(-12px) rotate(-45deg);
+}
+
+aside {
+    margin: 0;
+    padding: 10vh 2rem 0 2rem;
+    width: 40vw;
+    min-width: 240px;
+    height: calc(100vh - var(--header-height));
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    z-index: 9;
+    display: none;
+    background-color: var(--bg-color);
+    font-size: 2rem;
+    transform: translateX(-100%);
+    transition: transform 0.5s ease;
+}
+
+aside.open {
+    transform: translateX(0);
+}
+
+nav {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 5em;
+}
+
+.navigation a,
+nav a,
+aside a {
+    display: inline-block;
+    font-size: 1.8rem;
+    font-weight: 300;
+    transition: transform 0.3s ease;
+}
+
+.navigation a:hover,
+nav a:hover,
+aside a:hover {
+    transform: translateY(-5px) scale(1.05);
+}
+
+@media screen and (max-width: 1082px) {
+    .burger {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+    }
+
+    aside {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: flex-start;
+        gap: 6vh;
+        width: 70vw;
+        max-width: 400px;
+    }
+
+    nav {
+        display: none;
+    }
+}

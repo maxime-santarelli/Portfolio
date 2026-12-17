@@ -1,0 +1,21 @@
+:root {
+    --bg-color: #353535;
+    --text-color: #E0E1D9;
+    --separator: #F54045;
+    --primary-font: "General Sans";
+    --secondary-font: "Switzer";
+}
+
+@font-face {
+    font-family: 'General Sans';
+    src: url('/global/fonts/General Sans/GeneralSans-Variable.ttf') format('truetype-variations');
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Switzer';
+    src: url('/global/fonts/Switzer/Switzer-Variable.ttf') format('truetype-variations');
+    font-style: normal;
+    font-display: swap;
+}
