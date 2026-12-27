@@ -1,5 +1,5 @@
 .experiences-section-container {
-    margin-top: 5%;
+    margin-top: clamp(2rem, 4vh, 4rem);
     width: 100%;
     display: flex;
     flex-direction: row;
@@ -11,7 +11,7 @@
     display: grid;
     grid-template-columns: 100px 1fr;
     grid-template-rows: auto auto;
-    gap: 20px;
+    gap: clamp(16px, 2vw, 24px);
     font-weight: 200;
 }
 
@@ -35,17 +35,17 @@
 }
 
 .info-container p:nth-child(1) {
-    font-size: 2.3em;
+    font-size: var(--font-size-prominent);
     font-weight: 500;
 }
 
 .info-container p:nth-child(2) {
-    font-size: 1.2em;
+    font-size: var(--font-size-body);
     font-weight: 400;
 }
 
 .info-container p:nth-child(3) {
-    font-size: 1em;
+    font-size: var(--font-size-small);
 }
 
 .description-container {

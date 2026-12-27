@@ -1,3 +1,4 @@
+/*
 let expSection = document.querySelector(".experiences-section-container");
 
 function createContainer(className) {
@@ -80,3 +81,4 @@ function buildExperienceCards() {
 }
 
 buildExperienceCards();
+*/

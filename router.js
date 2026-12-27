@@ -1,66 +1,91 @@
 class Router {
-    static #routes = {
-        "/": { file: "/pages/home.html", title: "Maxime Santarelli" },
-        "/home": { file: "/pages/home.html", title: "Maxime Santarelli" },
-        "/project": { file: "/pages/projects.html", title: "Projects" },
+    #routes = {
+        "/": { file: "pages/home.html", title: "Maxime Santarelli" },
+        "/home": { file: "pages/home.html", title: "Maxime Santarelli" },
+        "/project": { file: "pages/projects.html", title: "Projects" },
+        "/legal-notice" : {file: "pages/legal-notice.html", title:"Legal Notice"},
+        "/resume": {file: "pages/resume.html", title:"resume"}
     };
 
-    static #error404route = {
-        file: "/pages/404.html",
-        title: "Error 404 | Page not found",
-    };
-
+    #error404route = { file: "404.html", title: "Error 404 | Page not found" };
     #app;
-    #cache;
+    #requestId = 0;
 
     constructor() {
         this.#app = document.getElementById("app");
-        this.#cache = new Map();
+        this.#setEventListeners();
+        this.render();
+    }
 
-        window.addEventListener("popstate", () => this.render());
+    #setEventListeners() {
+        document.addEventListener("click", (event) => {
+            const anchor = event.target.closest("a[href^='#']");
+            if (!anchor) return;
 
-        if (document.readyState === "loading") {
-            document.addEventListener("DOMContentLoaded", () => this.render());
-        } else {
-            this.render();
-        }
+            const href = anchor.getAttribute("href");
+
+            if (href.startsWith("#/")) return;
+
+            event.preventDefault();
+            const targetId = href.slice(1);
+            this.#scrollToAnchor(targetId);
+        });
+
+        window.addEventListener("hashchange", () => this.render());
+    }
+
+    #parseHash() {
+        const raw = location.hash.replace(/^#/, "");
+        if (!raw) return { path: "/", anchor: null };
+
+        const [pathPart, anchorPart] = raw.split("#");
+        const normalizedPath = pathPart.startsWith("/") ? pathPart : `/${pathPart}`;
+
+        return {
+            path: normalizedPath || "/",
+            anchor: anchorPart || null,
+        };
+    }
+
+    #scrollToAnchor(id) {
+        if (!id) return;
+        requestAnimationFrame(() => {
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ behavior: "smooth" });
+            }
+        });
     }
 
     async render() {
-        const rawPath = window.location.pathname;
-        const path = rawPath.length > 1 ? rawPath.replace(/\/+$/, "") : rawPath;
-        const route = Router.#routes[path] || Router.#error404route;
+        const currentRequest = ++this.#requestId;
+        const { path, anchor } = this.#parseHash();
+        const view = this.#routes[path] || this.#error404route;
+
+        document.title = view.title;
 
         try {
-            let html = this.#cache.get(route.file);
-            if (!html) {
-                const response = await fetch(route.file);
-                if (!response.ok) throw new Error(`HTTP: ${response.status}`);
-                html = await response.text();
-                this.#cache.set(route.file, html);
-            }
+            const response = await fetch(view.file);
+            if (!response.ok) throw new Error(`HTTP ${response.status} on ${view.file}`);
+            const html = await response.text();
 
-            if (this.#app) {
-                this.#app.innerHTML = html;
-            }
-            document.title = route.title;
+            if (currentRequest !== this.#requestId) return;
+            this.#app.innerHTML = html;
 
-            if (typeof Main !== "undefined" && typeof Main.startApp === "function") {
-                Main.startApp();
-            }
+            if (anchor) this.#scrollToAnchor(anchor);
+            else window.scrollTo({ top: 0, behavior: "instant" });
+
         } catch (err) {
-            console.error(err);
-            if (this.#app) {
-                this.#app.innerHTML = "<p>impossible de charger la page</p>";
-            }
+            if (currentRequest !== this.#requestId) return;
+            console.error("Fetching error during your request:", err);
+            this.#app.innerHTML = "<h1>Fetching error during your request...</h1>";
         }
     }
 
-    navigateTo(url) {
-        if (url !== window.location.pathname) {
-            window.history.pushState(null, "", url);
-            this.render();
-        }
+    goTo(pathWithOptionalAnchor) {
+        const clean = pathWithOptionalAnchor.replace(/^#/, "");
+        const normalized = clean.startsWith("/") ? clean : `/${clean}`;
+        location.hash = `#${normalized}`;
     }
 }
 

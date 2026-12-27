@@ -3,12 +3,12 @@
 }
 
 .degree-section-container {
-    margin-top: 5%;
+    margin-top: clamp(2rem, 4vh, 4rem);
     width: 100%;
     height: 100%;
     display: flex;
     flex-direction: column;
-    gap: 80px;
+    gap: clamp(3rem, 7vh, 5rem);
 }
 
 .degree-container {
@@ -56,17 +56,17 @@
 }
 
 .degree-container p:nth-child(1) {
-    font-size: 2.5em;
+    font-size: var(--font-size-prominent);
     font-weight: 400;
 }
 
 .degree-container p:nth-child(2) {
-    font-size: 2em;
+    font-size: var(--font-size-reading);
     font-weight: 300;
 }
 
 .degree-container p:nth-child(3) {
-    font-size: 1.5em;
+    font-size: var(--font-size-small);
 }
 
 
@@ -74,17 +74,19 @@
     .degree-container {
         grid-template-columns: 1fr;
         grid-template-rows: auto;
+        width: 100%;
     }
 
     .degree-description {
         grid-column: 1;
-        order: 2;
+        grid-row: 2;
+        order: 1;
     }
 
     .degree-location {
         grid-column: 1;
-        grid-row: auto;
+        grid-row: 1;
         height: 200px;
-        order: 2;
+        order: 0;
     }
 }

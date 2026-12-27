@@ -1,0 +1,45 @@
+.legal-notices {
+    margin-top: 5%;
+}
+
+.legal-notices section {
+    margin-bottom: 50px;
+}
+
+.legal-notices h1, h2 {
+}
+
+.legal-notices div {
+    padding: 2%;
+}
+
+.legal-notices ul {
+    padding: 1% 2%;
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: start;
+    gap: 20px;
+}
+
+.legal-notices li {
+    list-style: disc;
+}
+
+.legal-notices h1 {
+    font-size: var(--font-size-section-title);
+}
+
+.legal-notices h2 {
+    font-size: var(--font-size-prominent);
+}
+
+.legal-notices span {
+    font-weight: 600;
+}
+
+.legal-notices a {
+    box-shadow: 0 0.1rem 0 0 var(--separator);
+}

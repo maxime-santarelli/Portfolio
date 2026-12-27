@@ -1,5 +1,5 @@
 footer {
-    margin-top: 10%;
+    margin-top: clamp(3rem, 6vh, 6rem);
 
 }
 
@@ -18,7 +18,7 @@ footer ul {
 }
 
 footer li {
-    font-size: 1.5em;
+    font-size: var(--font-size-body);
     font-weight: 200;
 }
 

@@ -14,11 +14,19 @@ main {
 p, a, li {
     margin: 0;
     padding: 0;
-    width: fit-content;
     color: var(--text-color);
     font-family: var(--primary-font), sans-serif;
-    line-height: 1;
+    font-size: var(--font-size-body);
+    line-height: 1.5;
     letter-spacing: 1px;
+}
+
+p, li {
+    width: auto;
+}
+
+a {
+    width: fit-content;
 }
 
 h1, h2, h3 {
@@ -28,10 +36,11 @@ h1, h2, h3 {
     color: var(--text-color);
     font-family: var(--secondary-font), sans-serif;
     line-height: 1;
-    font-size: 4rem;
+    font-size: var(--font-size-section-title);
 }
 
 h3 {
+    margin-bottom: var(--content-spacing);
     box-shadow: 0 0.2rem 0 0 var(--separator);
 }
 

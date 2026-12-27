@@ -4,6 +4,12 @@
     --separator: #F54045;
     --primary-font: "General Sans";
     --secondary-font: "Switzer";
+    --font-size-small: clamp(1.125rem, 1.2vw, 1.25rem);
+    --font-size-body: clamp(1.25rem, 1.3vw, 1.5rem);
+    --font-size-reading: clamp(1.25rem, 1.7vw, 2rem);
+    --font-size-prominent: clamp(1.75rem, 2.4vw, 2.5rem);
+    --font-size-section-title: clamp(2.5rem, 4vw, 4rem);
+    --font-size-navigation: clamp(1.25rem, 1.6vw, 1.8rem);
 }
 
 @font-face {
